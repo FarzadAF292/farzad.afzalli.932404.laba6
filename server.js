@@ -5,7 +5,9 @@ const app = express();
 const PORT = 3000;
 
 // Serve static files
-app.use(express.static(__dirname));
+app.use("/img", express.static(path.join(__dirname, "img")));
+app.use("/js", express.static(path.join(__dirname, "js")));
+app.use("/srs", express.static(path.join(__dirname, "srs")));
 
 // Main page
 app.get("/", (req, res) => {
