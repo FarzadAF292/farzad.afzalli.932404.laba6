@@ -9,6 +9,11 @@ app.use("/img", express.static(path.join(__dirname, "img")));
 app.use("/js", express.static(path.join(__dirname, "js")));
 app.use("/srs", express.static(path.join(__dirname, "srs")));
 
+// Serve the PWA manifest
+app.get("/manifest.json", (req, res) => {
+  res.sendFile(path.join(__dirname, "manifest.json"));
+});
+
 // Main page
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
