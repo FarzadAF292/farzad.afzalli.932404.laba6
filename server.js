@@ -51,11 +51,32 @@ function convertTemperature(value, from, to) {
   }
 }
 
-// Temperature converter API - Variant 16
+// Temperature converter API
 app.get("/api/temp", (req, res) => {
-  const value = Number(req.query.value);
+  const rawValue = req.query.value;
+  const value = Number(rawValue);
   const from = req.query.from;
   const to = req.query.to;
+
+  const validUnits = ["C", "F", "K"];
+
+  // Validate the temperature value
+  if (
+    typeof rawValue !== "string" ||
+    rawValue.trim() === "" ||
+    !Number.isFinite(value)
+  ) {
+    return res.status(400).json({
+      error: "Invalid temperature value",
+    });
+  }
+
+  // Validate temperature units
+  if (!validUnits.includes(from) || !validUnits.includes(to)) {
+    return res.status(400).json({
+      error: "Invalid temperature units",
+    });
+  }
 
   const result = convertTemperature(value, from, to);
 
