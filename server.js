@@ -14,6 +14,11 @@ app.get("/manifest.json", (req, res) => {
   res.sendFile(path.join(__dirname, "manifest.json"));
 });
 
+// Serve the service worker
+app.get("/service-worker.js", (req, res) => {
+  res.sendFile(path.join(__dirname, "service-worker.js"));
+});
+
 // Main page
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));

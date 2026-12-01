@@ -357,3 +357,15 @@ console.log("Low revenue percentage:", lowRevenueInfo.share.toFixed(2) + "%");
 if (averageRevenue < 5000) {
   console.log("It is worth analyzing the reasons for low revenue.");
 }
+
+// Register the service worker
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("/service-worker.js")
+    .then(() => {
+      console.log("Service worker registered successfully.");
+    })
+    .catch((error) => {
+      console.error("Service worker registration failed:", error);
+    });
+}
