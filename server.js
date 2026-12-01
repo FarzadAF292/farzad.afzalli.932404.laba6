@@ -28,6 +28,45 @@ app.get("/api/status", (req, res) => {
   });
 });
 
+// Convert temperature between Celsius, Fahrenheit and Kelvin
+function convertTemperature(value, from, to) {
+  let celsius;
+
+  // Convert the input temperature to Celsius
+  if (from === "C") {
+    celsius = value;
+  } else if (from === "F") {
+    celsius = ((value - 32) * 5) / 9;
+  } else if (from === "K") {
+    celsius = value - 273.15;
+  }
+
+  // Convert Celsius to the requested unit
+  if (to === "C") {
+    return celsius;
+  } else if (to === "F") {
+    return (celsius * 9) / 5 + 32;
+  } else if (to === "K") {
+    return celsius + 273.15;
+  }
+}
+
+// Temperature converter API - Variant 16
+app.get("/api/temp", (req, res) => {
+  const value = Number(req.query.value);
+  const from = req.query.from;
+  const to = req.query.to;
+
+  const result = convertTemperature(value, from, to);
+
+  res.json({
+    value: value,
+    from: from,
+    to: to,
+    result: Number(result.toFixed(2)),
+  });
+});
+
 // Start the server
 app.listen(PORT, () => {
   console.log(`Server started on port ${PORT}`);
